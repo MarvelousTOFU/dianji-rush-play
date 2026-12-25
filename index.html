@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <meta name="theme-color" content="#122037">
   <meta name="ride-sounds" content="./ride.wav">
-  <meta name="music-gz" content="./music/gz.mp3" data-title="骑楼趁早" data-from="982825" data-to="3702813">
+  <meta name="music-gz" content="./music/gz-rush.mp3" data-title="唔该，借借" data-from="331897" data-to="3671027">
   
   <meta name="music-sz" content="./music/sz.mp3" data-title="霓虹倒计时" data-from="528042" data-to="3408042">
   <meta name="music-shatou" content="./music/shatou.mp3" data-title="双灯清场" data-from="1278069" data-to="4350069">
@@ -19,8 +19,8 @@
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   
   
-  <script type="module" crossorigin src="./assets/index-CAVSge-Q.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Dn7eHJ7B.css">
+  <script type="module" crossorigin src="./assets/index-8aY2vEhU.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-rwUBuZ9Q.css">
 </head>
 <body data-mode="free" data-state="home" data-phase="ride">
   <canvas id="scene" aria-label="骑楼街上的电动车比赛"></canvas>
@@ -48,7 +48,8 @@
     </defs>
   </svg>
   <main id="home">
-    <div class="location"><svg><use href="#pin"/></svg>广州 · 骑楼街<i></i></div>
+    <button class="location" id="trial-location" aria-haspopup="dialog" title="切换试骑赛道和模式"><svg><use href="#pin"/></svg><span><small>广州 · </small><b>骑楼街</b><em> · 四人赛</em></span><svg><use href="#swap"/></svg></button>
+    
     <div class="tools">
       <button id="sound-toggle" class="icon" aria-label="游戏声音" aria-pressed="true" title="静音 (M)">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -68,6 +69,7 @@
       <h1><img src="./logo.svg" alt="电鸡狂飙" width="560" height="166"></h1>
       <div class="actions">
         <button id="story" class="primary"><span>主线剧情</span><small><i></i>末班单</small><svg><use href="#arrow"/></svg></button>
+        <button id="trial-select" class="free-heading" aria-haspopup="dialog"><i></i><span>四人赛 · 500 m</span><b>换赛道</b><svg><use href="#swap"/></svg><i></i></button>
         
         <button class="select-entry" id="characters" aria-haspopup="dialog">
           <small><svg><use href="#person"/></svg>选择骑手<svg><use href="#swap"/></svg></small>
@@ -85,6 +87,22 @@
     <aside><strong><svg><use href="#horn"/></svg>路况播报</strong><span id="news">左侧非机动车道提速 15%，共享单车已抢先占位。</span><i></i></aside>
   </main>
   
+  <dialog id="trials" aria-labelledby="trial-title">
+    <header>
+      <h2 id="trial-title">自由试骑</h2>
+      <span id="trial-note">全车系开放 · 免费改装</span>
+      <button id="trial-ghost" hidden aria-pressed="true" aria-label="显示影子车">影子车</button>
+      <button id="trial-cancel" aria-label="取消设置">×</button>
+    </header>
+    <div id="circuits" role="group" aria-label="选择试骑赛道"></div>
+    <div id="formats" role="group" aria-label="比赛模式">
+      <button data-format="pack"><svg><use href="#flag"/></svg>四人对战</button>
+      <button data-format="solo"><svg><use href="#dial"/></svg>单人计时</button>
+    </div>
+    <div class="trial-detail"><div><strong id="route-name"></strong><span id="route-tip"></span></div>
+      <div><span id="best-label">本地最佳</span><strong id="best-time">—</strong></div></div>
+    <footer><button id="trial-save">保存设置</button><button class="primary" id="trial-go">直接发车<svg><use href="#arrow"/></svg></button></footer>
+  </dialog>
   <section id="order" aria-labelledby="order-title" hidden>
     <div class="ticket">
       <div class="dispatch-head"><svg><use href="#bolt"/></svg>即达科技 <span>竞速单</span><i></i><b id="order-code">GZ · 01</b></div>
@@ -94,7 +112,7 @@
         <div class="route">
           <span id="order-from"></span><b id="order-distance"></b><span id="order-to"></span>
         </div>
-        <p class="objective"><svg><use href="#flag"/></svg><span id="objective"></span></p>
+        <p class="objective"><svg><use href="#flag"/></svg><span id="objective"></span><b id="order-pay"></b></p>
         <div class="manifest">
           <div><span>新人 <small>你</small></span><b id="order-bike"></b></div>
           <div><span id="order-rival"></span><b>已接竞速单</b></div>
@@ -109,12 +127,38 @@
         <button id="accept-order" class="primary">确认接单 <svg><use href="#arrow"/></svg></button>
       </div>
     </div>
+    <div id="pit" aria-label="剧情车库">
+      <button id="purse" aria-haspopup="dialog"><small>我的账单 <svg><use href="#arrow"/></svg></small><strong id="cash"></strong></button>
+      <button id="market" aria-haspopup="dialog"><svg><use href="#scoot"/></svg>车行</button>
+      <button id="tune-order" aria-haspopup="dialog"><svg><use href="#tool"/></svg>改装</button>
+    </div>
     <nav id="features" aria-label="重看演出">
       <button id="watch-opening"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2v16l14-8z"/></svg>开场动画</button>
       <button id="watch-staff"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 3h4v3H1zm6 0h12v3H7zM1 9h4v3H1zm6 0h12v3H7zM1 15h4v3H1zm6 0h12v3H7z"/></svg>制作名单</button>
     </nav>
   </section>
+  <dialog id="ledger" aria-labelledby="ledger-title">
+    <header><div><small>即达骑手　/　剧情账户</small><h2 id="ledger-title">我的账单</h2></div><strong id="ledger-cash"></strong></header>
+    <div id="ledger-body"></div>
+    <div id="store-warning" class="account-note" hidden>当前浏览器无法写入存档，关闭或刷新页面会失去本次进度。</div>
+    <div id="sticker" hidden>★　符合国家标准　·　万瓦国标击败荣叔</div>
+    <div class="account-note">首胜开启下一单，复跑获胜仍有收入。首胜奖和复跑奖均已包含配送费。车辆可按原价八折出售，买过的零件全车通用。</div>
+    <div id="old-records" class="account-note" hidden>灰色计时来自旧版试玩，仅供参考。</div>
+    <div class="options"><button class="primary" id="close-ledger">返回接单</button></div>
+  </dialog>
+  <dialog id="trade" aria-labelledby="trade-title">
+    <div class="stripe"></div>
+    <div class="trade-head">荣记维修铺　/　交易确认</div>
+    <h2 id="trade-title"></h2>
+    <div id="trade-hint"></div>
+    <div class="quote"><span>当前余额<b id="trade-before"></b></span><span id="trade-diff"></span><span>交易后<b id="trade-after"></b></span></div>
+    <div class="options"><button id="trade-no">取消</button><button id="trade-yes" class="primary"></button></div>
+  </dialog>
   <section id="movie" aria-label="主线演出" hidden>
+    <div id="cut-wash" aria-hidden="true"></div>
+    <div id="city-slate" hidden><b></b><span></span></div>
+    <div id="finish-photo" hidden><strong></strong><span></span></div>
+    <div id="review-clock" hidden><span></span><i></i></div>
     <div id="opening" hidden>
       <div class="broadcast"><svg><use href="#bolt"/></svg>即达科技 <b>GSDC</b></div>
       <div id="film-caption"></div>
@@ -148,7 +192,7 @@
       <button id="return-to-rong"><span>长按 S / ↓</span>回去扶荣叔</button>
     </section>
     <button id="film-pause" aria-label="暂停剧情"><svg><use href="#pause"/></svg></button>
-    <div id="picked-up" hidden><strong>已取餐</strong><span>首位送达茶楼门口</span><i></i></div>
+    <div id="picked-up" hidden><strong>已取餐</strong><span>首位送达茶楼门口</span><i></i><div aria-hidden="true"><b></b><b></b><b></b></div></div>
     <div id="subtitle" hidden><b>荣叔</b><span></span></div>
   </section>
   
@@ -156,6 +200,7 @@
     <div class="showroom">
       <header>
         <h2 id="fleet-title"><span class="flag"></span>选择<em>车辆</em></h2>
+        <b id="fleet-wallet" class="shop-cash" hidden></b>
         <span class="preset-tag"><svg><use href="#tool"/></svg><span id="active-tune"></span></span>
       </header>
       <div class="showcase">
@@ -172,7 +217,8 @@
       <div id="catalog" role="group" aria-label="参赛车型"></div>
       <div class="options">
         <button id="cancel-bike">返回</button>
-        <button id="choose-bike" class="primary">确认选择<svg><use href="#arrow"/></svg></button>
+        <button id="sell-bike" hidden></button>
+        <button id="choose-bike" class="primary"><span>确认选择</span><svg><use href="#arrow"/></svg></button>
       </div>
     </div>
   </dialog>
@@ -180,6 +226,7 @@
     <div class="showroom">
       <header>
         <h2 id="work-title"><span class="flag"></span>改装<em>车库</em></h2>
+        <b id="work-wallet" class="shop-cash" hidden></b>
         <span class="preset-tag"><svg><use href="#scoot"/></svg><span id="tuned-model"></span></span>
       </header>
       <div class="showcase">
@@ -207,8 +254,8 @@
       <div id="parts" role="group" aria-label="试装零件" hidden></div>
       <div class="options">
         <button id="work-back">返回</button>
-        <button id="install" class="primary" hidden>确认装车<svg><use href="#tick"/></svg></button>
-        <button id="try-bike" class="primary">上路试骑<svg><use href="#arrow"/></svg></button>
+        <button id="install" class="primary" hidden><span>确认装车</span><svg><use href="#tick"/></svg></button>
+        <button id="try-bike" class="primary"><span>上路试骑</span><svg><use href="#arrow"/></svg></button>
       </div>
     </div>
   </dialog>
@@ -242,7 +289,11 @@
       <div id="lane" hidden><svg><use href="#arrow"/></svg>极速 <strong id="bonus"></strong><i id="lane-fill"></i></div>
     </div>
     <div id="hazard" hidden></div>
+    <div id="pressure" hidden><svg><use href="#arrow"/></svg><span></span></div>
     
+    <div id="trial-clock" hidden></div>
+    <div id="trial-gap" hidden></div>
+    <div id="trial-split" hidden><b></b><span></span></div>
     <div id="order-hud" hidden>
       <div id="rival-state" hidden></div>
         <div id="ace-name" class="callsign" hidden>头啖汤</div>
@@ -259,7 +310,7 @@
         <span id="run-label">跑回扶车</span><b id="gap"></b>
         <i id="return-progress"></i>
       </button>
-      <div class="raising">扶车中…</div>
+      <div class="raising"><span id="lift-action">扶车中</span><i id="lift-progress"></i></div>
     </div>
     <div class="keyboard">A D 转向　 S 刹车　 空格 加速　 <span class="strike" id="attack-keys">J 出拳　 K 踢腿</span></div>
     <div class="touch-controls">
@@ -279,7 +330,10 @@
     <section id="guide" hidden>
       <p>沿人行道自动前进，过街走斑马线。左侧沥青道只够一辆车，骑入约 1 秒后极速提升 15%。离开或进入斑马线，加成逐渐消退。</p>
       <p class="hint">看准空隙再抢道。留意乱停的单车、路桩和突然横穿的行人、猫狗。</p>
-      <p class="hint">主线接单页点 01 到 07 或按数字键选关。绿色圆点表示已送达。出场和回放按空格跳过，路上亮起的出脚预警可以靠变线躲开。</p>
+      <p class="hint">主线从原厂小电动开始，首胜开启下一单。接单页可买车改装、查账或点已送达的订单复跑赚钱。出场和回放按空格跳过，看到出脚预警可以变线躲开。</p>
+      <p class="hint">首页点左上角地名或「换赛道」，可切换四人赛和单人计时。计时赛里青色影子是你在这条路上的最佳跑法。自由试骑的车库独立，所有车和零件免费。</p>
+      <p class="hint">左右箭头会提醒你哪边有车追近。对手追平就会收油，车速相差越大，他们追得越慢。</p>
+      <p class="hint">四人赛看到「防拳！」时，变线避让、减速拉开距离或抢先出手。中拳会掉速。</p>
       
       <p class="hint">选车时可以拖动车身查看。极速按普通路面计算，操控越高横移越快。电量表示可持续加速的秒数，耐久越高摔车后扶车越快。</p>
       <p class="hint">在改装车库点电池、电机或电控试装。绿字表示提升，红字表示下降。确认装车后，每辆车单独保留配置。</p>
@@ -309,6 +363,12 @@
     
     <section id="delivery" hidden>
       <div id="receipt"></div>
+      <div id="payment" hidden>
+        <div><b id="pay-type"></b><strong id="pay-amount"></strong></div>
+        <div id="pay-detail"></div>
+        <div class="pay-bottom"><span id="pay-msg"></span><b id="pay-wallet"></b></div>
+        <div id="pay-badge" hidden>★ 隐藏成就　符合国家标准</div>
+      </div>
       <p id="comment"></p>
     </section>
     <section id="order-help" hidden>
@@ -321,7 +381,10 @@
       <button class="primary" id="confirm">确定</button>
       
       <button id="next-order" hidden>下一单</button>
+      <button id="orders-back" hidden>接单页</button>
       <button id="redispatch" hidden>重新派单</button>
+      <button id="trial-retry" hidden>重跑</button>
+      <button id="trial-tune" hidden>调车</button>
       
       <button id="back">返回首页</button>
     </div>
