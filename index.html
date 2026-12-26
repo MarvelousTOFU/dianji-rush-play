@@ -12,17 +12,59 @@
   <meta name="music-rong" content="./music/rong.mp3" data-title="尾灯未熄" data-from="389158" data-to="4382758">
   <meta name="opening-sound" content="./opening.mp3">
   
-  <meta name="models-core" content="./r1/core.zip">
-  <meta name="models-story" content="./r1/story.zip">
+  <meta name="models-core" content="./r1/core-packed.zip">
+  <meta name="models-story" content="./r1/story-packed.zip">
   <title>电鸡狂飙 · 末班单与自由试骑</title>
   
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   
   
-  <script type="module" crossorigin src="./assets/index-DXub-Lqh.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Cw6gKqcb.css">
-</head>
-<body data-mode="free" data-state="home" data-phase="ride">
+  <style>
+html[data-entry-error] body>:not(#web-retry){display:none!important}
+#web-retry{display:none}
+html[data-entry-error] #web-retry,body>noscript .need-script{
+  display:grid;place-content:center;justify-items:start;position:fixed;inset:0;z-index:999;
+  background:#122037;color:#fff9e7;padding:6vw;overflow:auto;box-sizing:border-box;
+  font:700 clamp(15px,3vw,18px)/1.7 "Microsoft YaHei",system-ui,sans-serif}
+#web-retry strong,.need-script strong{font-size:1.45em;font-style:italic;color:#ffda22}
+#web-retry p{font:inherit;max-width:22em;margin:.66em 0 1.3em}
+#web-retry button{color:#101c30;background:#ffda22;border:none;padding:.64em 1.45em;
+  font:900 1em/1.6 "Microsoft YaHei",system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+</style>
+<script>
+(function(){
+  function failed(event) {
+    var el=event.target
+    if(!el || !el.hasAttribute || !el.hasAttribute('data-game-entry'))return
+    document.documentElement.setAttribute('data-entry-error','')
+  }
+  window.addEventListener('error',failed,true)
+  document.addEventListener('DOMContentLoaded',function(){
+    document.getElementById('web-reload').onclick=function(){location.reload()}
+  })
+})()
+</script><script data-game-entry integrity="sha384-NGeOdEPLTI5VDMyLypUN4mTc8w2FT35iOau360GYgOvaqW2lT0k25nFhUA+BFqnV" type="module" crossorigin src="./assets/index-DtVoBclG.js"></script>
+  <link data-game-entry integrity="sha384-TBrqLYJ3xslPnTPK+/L7BMfvtPeoNsXvlsrYVytTXDVFtrMuMC8L3y1H0yruD+kd" rel="stylesheet" crossorigin href="./assets/index-B06IysYO.css">
+<link rel="manifest" href="./game.webmanifest">
+    <link rel="apple-touch-icon" href="./launcher-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="电鸡狂飙">
+    <style>#local-game{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+gap:.32em .72em;margin-top:.68em;border-top:1px solid #13233826;padding-top:.72em}
+#local-game[hidden],body:not([data-state=home]) #local-game{display:none}
+#local-game strong{font-size:.95em}
+#local-state{font-size:.84em;color:#44546b;padding-left:.55em}
+#local-game[data-ready=true] #local-state{color:#007155}
+#local-game #local-summary{grid-column:1;font-size:.8em;line-height:1.5;color:#415064;margin:0}
+#local-game #keep-game{grid-area:1/2/3/3;background:#173452;color:#fffbeb;font-size:.92em}
+#local-game[data-ready=true] #keep-game{border:1px solid #728894;color:#314d60;background:transparent}
+@media(max-width:370px){#local-game #keep-game{font-size:.84em}#local-state{display:block;padding:0}}</style><script defer src="./assets/device-432ff64fd182.js"></script></head>
+<body data-mode="free" data-state="home" data-phase="ride"><div id="web-retry" role="alert">
+  <strong>发车准备中断</strong>
+  <p>游戏文件没有加载完整。请检查网络后重试，原有进度会保留。</p>
+  <button type="button" id="web-reload">重新加载</button>
+</div>
+<noscript><div class="need-script"><strong>电鸡狂飙</strong>请启用 JavaScript 后重新打开游戏。</div></noscript>
   <canvas id="scene" aria-label="骑楼街上的电动车比赛"></canvas>
   <svg width="0" height="0" aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
     <defs>
@@ -47,7 +89,7 @@
       <symbol id="shield" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1 2 5v6q1 8 10 12 9-4 10-12V5Zm0 4v14q6-4 6-9V7Z"/></symbol>
     </defs>
   </svg>
-  <main id="home">
+  <main id="home" inert>
     <button class="location" id="trial-location" aria-haspopup="dialog" title="切换试骑赛道和模式"><svg><use href="#pin"/></svg><span><small>广州 · </small><b>骑楼街</b><em> · 四人赛</em></span><svg><use href="#swap"/></svg></button>
     
     <div class="tools">
@@ -61,7 +103,10 @@
           </g>
         </svg>
       </button>
-      <button id="help" class="icon" aria-label="操作说明" title="操作说明">?</button>
+      <button id="settings" class="icon" aria-label="游戏设置与存档" title="游戏设置与存档" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10 1h4l.7 3 1.6.7L19 3l2.8 2.9L20 8.6l.6 1.5 3 .6v3.6l-3 .6-.6 1.5 1.7 2.7-2.8 2.8-2.7-1.7-1.5.6-.7 3.1h-4l-.7-3.1-1.5-.6-2.7 1.7-2.8-2.8L4 16.4l-.6-1.5-3-.6v-3.6l3-.6.6-1.5-1.8-2.7L5 3l2.7 1.7L9.3 4Zm2 7a4.5 4.5 0 1 0 0 9 4.5 4.5 0 1 0 0-9Z"/></svg>
+      </button>
+      <button id="help" class="icon" aria-label="操作说明" title="操作说明与练习" aria-haspopup="dialog">?</button>
       <button id="fullscreen" class="icon" aria-label="切换全屏" title="切换全屏"><svg><use href="#full"/></svg></button>
     </div>
     <div class="lobby">
@@ -92,6 +137,12 @@
     <header>
       <h2 id="trial-title">自由试骑</h2>
       <span id="trial-note">全车系开放 · 免费改装</span>
+      <div id="trial-level" role="group" aria-label="电脑骑手强度" hidden>
+        <b>对手</b>
+        <button data-level="easy" aria-pressed="false">轻松</button>
+        <button data-level="standard" aria-pressed="true">标准</button>
+        <button data-level="expert" aria-pressed="false">强敌</button>
+      </div>
       <button id="trial-ghost" hidden aria-pressed="true" aria-label="显示影子车">影子车</button>
       <button id="trial-cancel" aria-label="取消设置">×</button>
     </header>
@@ -99,13 +150,49 @@
     <div id="formats" role="group" aria-label="比赛模式">
       <button data-format="pack"><svg><use href="#flag"/></svg>四人对战</button>
       <button data-format="solo"><svg><use href="#dial"/></svg>单人计时</button>
+      <button id="load-rival" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" d="M4 21V10a8 8 0 0 1 16 0v11l-4.2-3-3.8 3-4-3zM9 9v4m6-4v4"/></svg>影子约战</button>
     </div>
     <div class="trial-detail"><div><strong id="route-name"></strong><span id="route-tip"></span></div>
       <div><span id="best-label">本地最佳</span><strong id="best-time">—</strong></div></div>
+    <button id="pass" aria-haspopup="dialog"><b>集章册</b><span></span><svg><use href="#arrow"/></svg></button>
     <footer><button id="trial-room" aria-haspopup="dialog">好友赛</button><button id="trial-save">保存设置</button><button class="primary" id="trial-go">直接发车<svg><use href="#arrow"/></svg></button></footer>
   </dialog>
+  <dialog id="relay" aria-labelledby="relay-title">
+    <header><h2 id="relay-title">影子约战</h2><button id="relay-close" aria-label="返回试骑设置">×</button></header>
+    <div id="relay-ticket">
+      <div id="relay-view" aria-hidden="true"></div>
+      <div><strong id="relay-road"></strong><b id="relay-clock"></b><span id="relay-bike"></span></div>
+    </div>
+    <p id="relay-quote"></p>
+    <p id="relay-note"></p>
+    <p id="relay-status" role="status" hidden></p>
+    <input id="relay-file" type="file" accept="image/png,.png" hidden>
+    <footer>
+      <button id="relay-pick">选约战卡</button>
+      <button class="primary" id="relay-local">挑战陪练</button>
+      <button class="primary" id="relay-go" hidden>同车应战<svg><use href="#arrow"/></svg></button>
+    </footer>
+  </dialog>
+  <dialog id="stampbook" aria-labelledby="pass-title">
+    <header><h2 id="pass-title">广深集章册</h2><b id="pass-count"></b><button id="pass-close" aria-label="关闭集章册">×</button></header>
+    <p><b id="pass-gold"></b>三档共用街章。强敌夺冠加盖金章。</p>
+    <div id="pass-list"></div>
+    <footer><span class="flag"></span><strong id="pass-caption"></strong></footer>
+  </dialog>
+  <dialog id="race-card" aria-labelledby="card-title">
+    <header>
+      <h2 id="card-title">冲线战报</h2>
+      <button id="swap-photo" hidden>看师徒照</button>
+      <button id="close-card" aria-label="关闭图片">×</button>
+    </header>
+    <img id="card-image" alt="本场试骑的冲线画面与分段成绩">
+    <section id="card-caption" aria-hidden="true"><span></span><b></b><small></small></section>
+    <label id="card-privacy" hidden><input id="card-names" type="checkbox">在合影上显示赛场昵称</label>
+    <p id="card-note" role="status"></p>
+    <a id="save-card" download>保存图片<svg><use href="#arrow"/></svg></a>
+  </dialog>
   <dialog id="net" aria-labelledby="net-title">
-    <header><h2 id="net-title">好友赛</h2><span id="net-mode">P2P　/　2–4 人</span><button id="net-close" aria-label="关闭好友赛">×</button></header>
+    <header><h2 id="net-title">好友赛</h2><span id="net-mode">P2P　/　2–4 人</span><button id="net-table" hidden>本房战绩&nbsp; ›</button><button id="net-close" aria-label="关闭好友赛">×</button></header>
     <section id="net-entry">
       <div class="net-art" aria-hidden="true"><div id="net-dawn"></div><div id="net-night"></div><b>广深街头<br>好友对决</b><i class="flag"></i></div>
       <div class="net-options">
@@ -130,23 +217,47 @@
             <button data-rule="pursuit">追赶<i></i></button><button data-rule="combat">拳脚<i></i></button><button data-rule="fill">电脑补位<i></i></button>
           </div>
         </div>
-        <div class="net-list"><div><b>发车名单</b><span id="net-count"></span></div><ol id="net-seats"></ol></div>
+        <div class="net-list"><div><b>发车名单 · 点开看车</b><span id="net-count"></span></div><ol id="net-seats"></ol></div>
       </div>
       <div class="net-garage">
         <button data-open="characters"><svg><use href="#person"/></svg>骑手</button>
         <button data-open="vehicles"><svg><use href="#scoot"/></svg>换车</button>
         <button data-open="garage"><svg><use href="#tool"/></svg>改装</button>
+        <button id="net-loan" hidden>查看借车</button><button id="net-original" hidden>换回原车</button>
         <span id="net-loadout"></span>
       </div>
       <footer><span id="net-hint"></span><button id="net-action" class="primary"></button></footer>
+    </section>
+    <section id="net-inspect" hidden>
+      <div class="net-rig">
+        <div class="net-studio">
+          <div class="net-owner"><b id="net-grid-no"></b><strong id="net-owner" dir="auto"></strong></div>
+          <div id="net-machine" aria-hidden="true"></div>
+          <strong id="net-model"></strong>
+          <span id="net-actor"></span>
+        </div>
+        <div class="net-sheet">
+          <dl><dt>电池</dt><dd id="net-cell"></dd><dt>电机</dt><dd id="net-hub"></dd><dt>电控</dt><dd id="net-esc"></dd></dl>
+          <strong id="net-compare"></strong>
+          <div id="net-ratings" class="ratings"></div>
+        </div>
+      </div>
+      <footer><span id="net-term"></span><button id="net-return">返回房间</button><button id="net-borrow" class="primary">借用同款</button></footer>
     </section>
     <section id="net-invite" hidden>
       <div id="net-qr"></div><strong id="net-pin"></strong><p>手机扫码即可填入房号</p>
       <input id="net-url" aria-label="邀请链接" readonly>
       <footer><button id="net-invite-back">返回房间</button><button id="net-copy-url" class="primary">复制链接</button></footer>
     </section>
+    <section id="net-series" hidden>
+      <div class="net-series-head"><strong id="net-games"></strong><span>最近五场 · 最新在右</span></div>
+      <ol id="net-ledger" aria-label="当前房间按胜场排名"></ol>
+      <p>并列第一各算一胜，横线表示未完赛。仅计真人，离房清零。</p>
+      <footer><button id="net-review" hidden>上场战报</button><button id="net-score-back" class="primary">返回房间</button></footer>
+    </section>
     <section id="net-result" hidden>
-      <div id="net-verdict"></div><ol id="net-results"></ol>
+      <div class="net-summary"><div id="net-verdict"></div><button id="net-photo" aria-haspopup="dialog">赛后合影</button></div>
+      <ol id="net-results"></ol>
       <footer><button id="net-leave">退出房间</button><button id="net-again" class="primary">返回房间<svg><use href="#arrow"/></svg></button></footer>
     </section>
     <section id="net-menu" hidden>
@@ -165,7 +276,15 @@
     <div id="net-ribbon"><b id="net-timer"></b><span id="net-ping"></span></div>
     <div id="net-boost">追赶中</div><div id="net-message"></div>
     <div id="net-start"><b></b><span></span></div>
-    <div id="net-watch" hidden><b id="net-place"></b><ol id="net-live"></ol><small id="net-cutoff"></small></div>
+    <div id="net-watch" hidden>
+      <b id="net-place"></b><ol id="net-live"></ol>
+      <div><small id="net-cutoff"></small><button id="net-follow" aria-keyshortcuts="Enter">观战</button></div>
+    </div>
+    <div id="net-camera" hidden>
+      <div><b>观战</b><strong id="net-subject" aria-live="polite"></strong><span id="net-telemetry"></span></div>
+      <button id="net-switch" aria-keyshortcuts="ArrowLeft ArrowRight">换人</button>
+      <button id="net-board" aria-keyshortcuts="Escape">排名</button>
+    </div>
   </div>
   <section id="order" aria-labelledby="order-title" hidden>
     <div class="ticket">
@@ -199,6 +318,7 @@
     <nav id="features" aria-label="重看演出">
       <button id="watch-opening"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2v16l14-8z"/></svg>开场动画</button>
       <button id="watch-staff"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 3h4v3H1zm6 0h12v3H7zM1 9h4v3H1zm6 0h12v3H7zM1 15h4v3H1zm6 0h12v3H7z"/></svg>制作名单</button>
+      <button id="watch-ending" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h2v14H3zm4 7 10-7v14z"/></svg>重看结尾</button>
     </nav>
   </section>
   <dialog id="ledger" aria-labelledby="ledger-title">
@@ -208,7 +328,10 @@
     <div id="sticker" hidden>★　符合国家标准　·　万瓦国标击败荣叔</div>
     <div class="account-note">首胜开启下一单，复跑获胜仍有收入。首胜奖和复跑奖均已包含配送费。车辆可按原价八折出售，买过的零件全车通用。</div>
     <div id="old-records" class="account-note" hidden>灰色计时来自旧版试玩，仅供参考。</div>
-    <div class="options"><button class="primary" id="close-ledger">返回接单</button></div>
+    <div class="options">
+      <button id="ledger-photo" aria-haspopup="dialog" hidden>通关合影</button>
+      <button class="primary" id="close-ledger">返回接单</button>
+    </div>
   </dialog>
   <dialog id="trade" aria-labelledby="trade-title">
     <div class="stripe"></div>
@@ -253,13 +376,40 @@
     <div id="visitors" hidden>沙头 22 · 未接本单　　荣叔 · 随行带教</div>
     <section id="rescue" hidden>
       <b id="away"></b>
-      <button id="return-to-rong"><span>长按 S / ↓</span>回去扶荣叔</button>
+      <div id="rescue-options">
+        <button id="return-to-rong"><span>长按 <b data-keyhint="brake">S</b> / ↓</span>回去扶荣叔</button>
+        <button id="continue-route" disabled>继续前行</button>
+      </div>
     </section>
     <button id="film-pause" aria-label="暂停剧情"><svg><use href="#pause"/></svg></button>
     <div id="picked-up" hidden><strong>已取餐</strong><span>首位送达茶楼门口</span><i></i><div aria-hidden="true"><b></b><b></b><b></b></div></div>
     <div id="subtitle" hidden><b>荣叔</b><span></span></div>
   </section>
   
+  <dialog id="bench" aria-labelledby="bench-title">
+    <header><h2 id="bench-title"><span class="flag"></span>模拟<em>试跑</em></h2><span id="bench-bike"></span><button id="bench-close" aria-label="关闭试跑">×</button></header>
+    <div id="bench-laps" role="group" aria-label="试跑项目"></div>
+    <div id="bench-stage">
+      <section id="bench-visual">
+        <div id="bench-fields" role="group" aria-label="曲线指标">
+          <button id="bench-speed" aria-pressed="true">时速</button>
+          <button id="bench-power" aria-pressed="false">电量</button>
+          <span id="bench-drag">拖动读数</span><output id="bench-time" aria-live="off"></output>
+        </div>
+        <div id="bench-plot" title="拖动查看任一时刻的读数">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div id="bench-scale"></div>
+          <input type="range" id="bench-cursor" min="0" max="1000" value="0" aria-label="查看试跑时间点">
+        </div>
+        <div id="bench-bar"><button id="bench-play">回看</button><div id="bench-live" aria-live="off"></div></div>
+      </section>
+      <section id="bench-result" aria-label="试跑对比">
+        <div id="bench-summary" aria-live="polite"></div>
+        <div id="bench-entries"></div>
+      </section>
+    </div>
+    <footer><p id="bench-hint"></p><button id="bench-back">返回</button></footer>
+  </dialog>
   <dialog id="fleet" aria-labelledby="fleet-title">
     <div class="showroom">
       <header>
@@ -270,6 +420,7 @@
       <div class="showcase">
         <div id="turntable">
           <b id="model-number" aria-hidden="true"></b>
+          <button class="bench-open" id="fleet-test" aria-haspopup="dialog"><svg><use href="#dial"/></svg>模拟试跑</button>
           <span class="spin-hint"><svg><use href="#swap"/></svg>拖动旋转</span>
         </div>
         <section class="specs" aria-live="polite" aria-atomic="true">
@@ -297,6 +448,7 @@
         <div id="work-stage">
           <canvas id="cutaway" aria-hidden="true"></canvas>
           <span id="view-mode"></span>
+          <button class="bench-open" id="work-test" aria-haspopup="dialog"><svg><use href="#dial"/></svg>模拟试跑</button>
           <span class="spin-hint"><svg><use href="#swap"/></svg>拖动旋转</span>
           <div id="pins">
             <button data-focus="battery"><i></i><span>电池</span></button>
@@ -348,9 +500,13 @@
     <div class="meter"><div class="bar"><i id="distance"></i></div><span id="remaining">剩余 500 m</span></div>
     <button class="icon" id="pauseBtn" aria-label="暂停"><svg><use href="#pause"/></svg></button>
     <div class="speed"><b id="speed">0</b> km/h
-      <div class="charge"><svg><use href="#bolt"/></svg><div class="bar"><i id="power"></i></div></div>
+      <div class="charge">
+        <svg><use href="#bolt"/></svg>
+        <div class="bar"><i id="power"></i><span id="recoverable" hidden></span></div>
+        <strong id="charge-level">100%</strong>
+      </div>
       <span id="controller-effect" hidden></span>
-      <div id="lane" hidden><svg><use href="#arrow"/></svg>极速 <strong id="bonus"></strong><i id="lane-fill"></i></div>
+      <div id="lane" hidden><svg><use href="#arrow"/></svg><span>极速</span><strong id="bonus"></strong><em>前车占道</em><i id="lane-fill"></i></div>
     </div>
     <div id="hazard" hidden></div>
     <div id="pressure" hidden><svg><use href="#arrow"/></svg><span></span></div>
@@ -358,6 +514,8 @@
     <div id="trial-clock" hidden></div>
     <div id="trial-gap" hidden></div>
     <div id="trial-split" hidden><b></b><span></span></div>
+    <div id="coach" hidden aria-live="polite"><b></b><span></span><i></i></div>
+    <div id="ride-tip" hidden><b></b><span></span></div>
     <div id="order-hud" hidden>
       <div id="rival-state" hidden></div>
         <div id="ace-name" class="callsign" hidden>头啖汤</div>
@@ -370,48 +528,66 @@
     <div id="fall">
       <div class="tumble"><span id="cause"></span><b id="air"></b></div>
       <button id="return" data-control="recover">
-        <span class="hold-key">长按 S</span><span class="hold-touch">长按</span>
+        <span class="hold-key">长按 <b data-keyhint="brake">S</b></span><span class="hold-touch">长按</span>
         <span id="run-label">跑回扶车</span><b id="gap"></b>
         <i id="return-progress"></i>
       </button>
       <div class="raising"><span id="lift-action">扶车中</span><i id="lift-progress"></i></div>
     </div>
-    <div class="keyboard">A D 转向　 S 刹车　 空格 加速　 <span class="strike" id="attack-keys">J 出拳　 K 踢腿</span></div>
+    <div class="keyboard"><span data-keyhint="left right">A D</span> 转向　 <span data-keyhint="brake">S</span> 刹车　 <span data-keyhint="boost">空格</span> 加速　 <span class="strike" id="attack-keys">J 出拳　 K 踢腿</span></div>
     <div class="touch-controls">
       <div class="steer">
         <button data-control="left" aria-label="左转"><svg style="transform:scaleX(-1)"><use href="#arrow"/></svg></button>
         <button data-control="right" aria-label="右转"><svg><use href="#arrow"/></svg></button>
       </div>
       <div class="pedals">
-        <button class="strike" data-control="punch">拳</button><button class="strike" data-control="kick">踢</button>
-        <button data-control="brake">刹</button><button data-control="boost"><svg><use href="#bolt"/></svg></button>
+        <button class="strike" data-control="punch" aria-label="出拳">拳</button><button class="strike" data-control="kick" aria-label="踢腿">踢</button>
+        <button data-control="brake" aria-label="刹车">刹</button><button data-control="boost" aria-label="加速"><svg><use href="#bolt"/></svg></button>
       </div>
     </div>
   </section>
   <dialog id="panel" aria-labelledby="heading">
     <div class="stripe"></div>
     <h2 id="heading"></h2>
+    
+    <button id="watch-run" hidden aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M2 12a10 10 0 1 0 4-8L3 1v8h8L8 6a7 7 0 1 1-3 6zm8-4 6 4-6 4z"/></svg>回放</button>
+    
     <section id="guide" hidden>
+      
+      <button id="practice" class="primary"><svg><use href="#flag"/></svg><strong>上手练习</strong><small>310 m · 四个动作</small><svg><use href="#arrow"/></svg></button>
+      <div class="guide-pad">
+        <span>转向<b data-keyhint="left right">A D</b><em>‹　›</em></span><span>加速<b data-keyhint="boost">空格</b><em><svg><use href="#bolt"/></svg></em></span>
+        <span>刹车<b data-keyhint="brake">S</b><em>刹</em></span><span>出招<b data-keyhint="punch kick">J K</b><em>拳 / 踢</em></span>
+      </div>
+      <p class="guide-pad-note">自动起步。摔车后长按 <b data-keyhint="brake">S</b> 或「跑回扶车」。</p>
+      <details open><summary>如何抢道和防守</summary>
+      
       <p>沿人行道自动前进，过街走斑马线。左侧沥青道只够一辆车，骑入约 1 秒后极速提升 15%。离开或进入斑马线，加成逐渐消退。</p>
       <p class="hint">看准空隙再抢道。留意乱停的单车、路桩和突然横穿的行人、猫狗。</p>
-      <p class="hint">主线从原厂小电动开始，首胜开启下一单。接单页可买车改装、查账或点已送达的订单复跑赚钱。出场和回放按空格跳过，看到出脚预警可以变线躲开。</p>
+      
+      <p class="hint">左右箭头提示追上来的对手。看见「防拳」或「准备出脚」时，赶在黄条缩完前变线、减速或抢先出手。</p>
+      </details><details><summary>主线、试骑和好友赛</summary>
+      <p class="hint">主线从原厂小电动开始，首胜开启下一单。接单页可买车改装、查账或点已送达的订单复跑赚钱。出场和回放按空格跳过。</p>
       <p class="hint">首页点左上角地名或「换赛道」，可切换四人赛和单人计时。计时赛里青色影子是你在这条路上的最佳跑法。自由试骑的车库独立，所有车和零件免费。</p>
-      <p class="hint">好友赛支持 2–4 人。输入房间号加入，准备后由房主发车。房主暂停时全场暂停。首位真人冲线后，其余骑手还有 25 秒。联机成绩独立。</p>
+      <p class="hint">四人赛可选轻松、标准和强敌。各档分开计时，街章共用。在强敌档夺冠能拿到赛道金章。</p>
+      <p class="hint">好友赛支持 2–4 人。输入房间号加入，准备后由房主发车。房主暂停时全场暂停。首位真人冲线后，其余骑手还有 25 秒。点发车名单里的名字看车，借用同款只在这间房生效。房主换车或改装后需重新准备。联机成绩独立。</p>
       <p class="hint">左右箭头会提醒你哪边有车追近。对手追平就会收油，车速相差越大，他们追得越慢。</p>
-      <p class="hint">四人赛看到「防拳！」时，变线避让、减速拉开距离或抢先出手。中拳会掉速。</p>
+      </details><details><summary>选车与改装</summary>
       
       <p class="hint">选车时可以拖动车身查看。极速按普通路面计算，操控越高横移越快。电量表示可持续加速的秒数，耐久越高摔车后扶车越快。</p>
       <p class="hint">在改装车库点电池、电机或电控试装。绿字表示提升，红字表示下降。确认装车后，每辆车单独保留配置。</p>
+      </details><details><summary>完整键位和触屏操作</summary>
       <dl>
-        <dt>左右转向</dt><dd>A / D　或　← / →</dd>
-        <dt>刹车</dt><dd>S　或　↓</dd>
-        <dt>电力加速</dt><dd>空格　或　↑</dd>
-        <dt>出拳 / 踢腿</dt><dd>J / K</dd>
-        <dt>摔车后跑回扶车</dt><dd>长按 S 或 ↓</dd>
+        <dt>左右转向</dt><dd><span data-keyhint="left right" data-keyboard data-join=" / ">A / D</span>　或　← / →</dd>
+        <dt>刹车</dt><dd><span data-keyhint="brake" data-keyboard>S</span>　或　↓</dd>
+        <dt>电力加速</dt><dd><span data-keyhint="boost" data-keyboard>空格</span>　或　↑</dd>
+        <dt>出拳 / 踢腿</dt><dd><span data-keyhint="punch kick" data-keyboard data-join=" / ">J / K</span></dd>
+        <dt>摔车后跑回扶车</dt><dd>长按 <span data-keyhint="brake" data-keyboard>S</span> 或 ↓</dd>
         <dt>暂停 / 继续</dt><dd>Esc</dd>
         <dt>音效开关</dt><dd>M</dd>
       </dl>
       <p class="hint">手机支持多指操作，拇指可在左右键之间滑动转向。靠近对手时，用方向键选择出招侧。摔车落地后长按「跑回扶车」，跑到车边自动扶起。</p>
+      </details>
     </section>
     <section id="sound-settings" hidden>
       <label>总音量
@@ -424,10 +600,20 @@
       </label>
       <div id="track-name" hidden></div>
     </section>
+    <button id="pause-settings" aria-haspopup="dialog" hidden>画面与操作设置</button>
     <section id="result" hidden></section>
     
     <section id="delivery" hidden>
-      <div id="receipt"></div>
+      <div class="dispatch-head"><svg aria-hidden="true"><use href="#bolt"/></svg>即达科技 <span>竞速回执</span><i></i><b id="slip-code"></b></div>
+      <div id="receipt">
+        <div class="slip-route"><div id="slip-place"><b id="slip-order"></b><span id="slip-destination"></span></div><b id="slip-stamp"></b></div>
+        <div class="slip-stats">
+          <div><span id="slip-clock"></span><strong id="slip-time"></strong></div>
+          <div id="slip-hits"><span>成功疏导</span><strong></strong></div>
+          <div><span>摔车</span><strong id="slip-crashes"></strong></div>
+        </div>
+        <div id="slip-miss" hidden>本单无收入，余额不变</div>
+      </div>
       <div id="payment" hidden>
         <div><b id="pay-type"></b><strong id="pay-amount"></strong></div>
         <div id="pay-detail"></div>
@@ -435,26 +621,142 @@
         <div id="pay-badge" hidden>★ 隐藏成就　符合国家标准</div>
       </div>
       <p id="comment"></p>
+      <div id="run-advice" hidden><b></b><span></span></div>
     </section>
     <section id="order-help" hidden>
       <p>接了竞速单，拳脚无眼。没接竞速单，不准动手。</p>
-      <p class="hint">靠近对手，按方向选边，松开方向自动瞄准。J 出拳「友善提醒」，K 踢腿「协助变道」。手机点「拳」「踢」。</p>
-      <p class="hint">自动起步，A / D 转向，空格加速，S 刹车。摔车后长按 S 或「跑回扶车」恢复运力。</p>
+      <p class="hint">靠近对手，按方向选边，松开方向自动瞄准。<b data-keyhint="punch">J</b> 出拳「友善提醒」，<b data-keyhint="kick">K</b> 踢腿「协助变道」。手机点「拳」「踢」。</p>
+      <p class="hint">自动起步，<b data-keyhint="left right" data-join=" / ">A / D</b> 转向，<b data-keyhint="boost">空格</b>加速，<b data-keyhint="brake">S</b> 刹车。摔车后长按 <b data-keyhint="brake">S</b> 或「跑回扶车」恢复运力。</p>
     </section>
     
     <div class="options">
       <button class="primary" id="confirm">确定</button>
       
       <button id="next-order" hidden>下一单</button>
+      <button id="claim-photo" aria-haspopup="dialog" hidden><svg><use href="#flag"/></svg>通关合影</button>
       <button id="orders-back" hidden>接单页</button>
       <button id="redispatch" hidden>重新派单</button>
       <button id="trial-retry" hidden>重跑</button>
       <button id="trial-tune" hidden>调车</button>
+      <button id="practice-go" hidden>去试骑</button>
       
       <button id="back">返回首页</button>
     </div>
   </dialog>
   
+  <dialog id="run-review" aria-label="本局回放">
+    <header>
+      <div class="reel-place"><b>回放</b><span id="film-road"></span></div>
+      <button id="film-practice" aria-haspopup="dialog"><svg><use href="#flag"/></svg>练这段</button>
+      <button id="film-close" aria-label="返回成绩单">返回<svg viewBox="0 0 24 24"><path d="M4 6l2-2 6 6 6-6 2 2-6 6 6 6-2 2-6-6-6 6-2-2 6-6z"/></svg></button>
+    </header>
+    <div class="reel-stats">
+      <span><b id="film-speed"></b> km/h</span>
+      <span><svg><use href="#bolt"/></svg><b id="film-charge"></b>%</span>
+      <span><b id="film-distance"></b> m</span>
+      <span id="film-keys"></span>
+    </div>
+    <footer>
+      <div class="reel-cue"><b id="film-cue"></b><span id="film-tip"></span></div>
+      <div class="reel-deck">
+        <div class="reel-bar">
+          <span id="film-pos"></span>
+          <div class="reel-rail">
+            <div id="film-marks" aria-hidden="true"></div>
+            <input id="film-scrub" type="range" min="0" step=".05" aria-label="回放进度">
+          </div>
+          <span id="film-end"></span>
+        </div>
+        <div class="reel-buttons">
+          <button id="film-play" class="primary" aria-label="暂停回放">
+            <svg class="run-pause"><use href="#pause"/></svg>
+            <svg class="run-play" viewBox="0 0 24 24"><path d="M6 3v18l15-9z"/></svg>
+          </button>
+          <button id="film-rate" title="切换回放速度">1×</button>
+          <button id="film-angle" aria-pressed="false">俯视</button>
+          <button id="film-prev" aria-label="上一个片段"><svg><use href="#arrow"/></svg></button>
+          <span id="film-index"></span>
+          <button id="film-next" aria-label="下一个片段"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </footer>
+  </dialog>
+  <dialog id="section-practice" aria-label="路段练习">
+    <header>
+      <div><b id="practice-goal">定位路段…</b><i id="practice-bar"></i></div>
+      <button id="practice-pause" aria-label="暂停练习" hidden><svg><use href="#pause"/></svg></button>
+      <button id="practice-back">回到回放</button>
+    </header>
+    <div id="practice-lamp" aria-hidden="true" hidden><i></i><i></i><i></i></div>
+    <section id="practice-card" hidden>
+      <span><svg><use href="#flag"/></svg>路段练习　/　不计成绩</span>
+      <h2 id="practice-title"></h2>
+      <p id="practice-hint"></p>
+      <div>
+        <button id="practice-start" class="primary">开始练习</button>
+        <button id="practice-again" hidden>重练这段</button>
+      </div>
+    </section>
+  </dialog>
+  <dialog id="preferences" aria-labelledby="settings-title">
+    <header><h2 id="settings-title">游戏设置</h2><button id="settings-done" title="返回" aria-label="返回">×</button></header>
+    <nav aria-label="设置分类">
+      <button data-page="display" aria-pressed="true" aria-controls="display">画面声音</button>
+      <button data-page="handling" aria-pressed="false" aria-controls="handling">操作</button>
+      <button data-page="saves" aria-pressed="false" aria-controls="saves">存档</button>
+    </nav>
+    <div class="preferences-body">
+      <section id="display">
+        <fieldset><legend>渲染精度</legend><div class="scale-select">
+          <label><input type="radio" name="graphics" value="smooth"><span>流畅</span></label>
+          <label><input type="radio" name="graphics" value="auto"><span>自动</span></label>
+          <label><input type="radio" name="graphics" value="sharp"><span>高清</span></label>
+        </div></fieldset>
+        <div id="graphics-hint"></div>
+        <label class="setting-row">减弱晃动和闪光<input type="checkbox" name="steady"></label>
+        <label class="setting-row">放大字幕与电台文字<input type="checkbox" name="text"></label>
+        <div id="mix-dock"></div><section id="local-game" data-size="19.7" hidden aria-label="网页离线包">
+    <strong>离线游玩<span id="local-state" role="status"></span></strong>
+    <p id="local-summary"></p><button id="keep-game" aria-describedby="local-summary">保存离线包</button></section>
+      </section>
+      <section id="handling" hidden>
+        <div class="pad-sample" aria-hidden="true">
+          <div><i>‹</i><i>›</i></div><span>触屏布局</span><div><i>拳</i><i>踢</i><i>刹</i><i><svg><use href="#bolt"/></svg></i></div>
+        </div>
+        <label class="setting-row">触屏左右手互换<input type="checkbox" name="mirror"></label>
+        <label class="setting-row">放大触屏按键<input type="checkbox" name="large"></label>
+        <label class="setting-row">碰撞振动<input type="checkbox" name="vibrate"></label>
+        <label class="setting-row">骑行提示<input type="checkbox" name="tips"></label>
+        <details class="input-options" id="key-options">
+          <summary>自定义键盘</summary>
+          <div id="bindings"></div>
+          <p id="binding-note" role="status"></p>
+        </details>
+        <details class="input-options" id="pad-options">
+          <summary>标准手柄 <small id="gamepad-status" role="status">按手柄任意键连接</small></summary>
+          <p>左摇杆或十字键转向。RT 或 A 加速，LT 刹车或扶车，X 出拳，B 踢腿，开始键暂停。</p>
+          <p>菜单用方向键移动，A 确认，B 返回。LB / RB 逐项切换。主界面按开始键直接试骑。</p>
+          <p>好友赛中摇杆与方向键相同。按键以 Xbox 布局为例。</p>
+        </details>
+        <button id="reset-controls">恢复默认操作</button>
+      </section>
+      <section id="saves" hidden>
+        <div class="ticket-save" id="current-save"></div>
+        <p id="save-intro">换设备前请先导出存档。文件包括主线、车库、骑手和试骑纪录，昵称和设备设置留在本机。</p>
+        <div class="transfer-buttons">
+          <button id="save-export">导出存档</button><button id="save-load">导入存档</button>
+          <button id="save-undo" hidden>换回上份存档</button>
+        </div>
+        <input type="file" accept="application/json,.json" hidden id="save-file">
+        <div id="compare-save" hidden>
+          <div class="ticket-save" id="incoming-save"></div>
+          <p>导入后将替换上方本机进度并重新载入游戏。可在这里换回上一份。</p>
+          <div class="transfer-buttons"><button id="save-cancel">取消</button><button class="primary" id="save-confirm">替换并载入</button></div>
+        </div>
+      </section>
+      <div id="settings-note" role="status" hidden></div>
+    </div>
+  </dialog>
   <div id="loading" role="status">
     <div class="start-up">
       <img src="./logo.svg" alt="电鸡狂飙">
